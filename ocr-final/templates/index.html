@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OCR Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Image Text Extractor</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" required>
+            <button type="submit">Extract Text</button>
+        </form>
+
+        {% if extracted_text %}
+            <h2>Extracted Text:</h2>
+            <textarea readonly>{{ extracted_text }}</textarea>
+
+            <div class="button-container">
+                <form action="/export/pdf" method="POST">
+                    <input type="hidden" name="text" value="{{ extracted_text }}">
+                    <button type="submit">Export as PDF</button>
+                </form>
+                <form action="/export/word" method="POST">
+                    <input type="hidden" name="text" value="{{ extracted_text }}">
+                    <button type="submit">Export as Word</button>
+                </form>
+                <form action="/export/txt" method="POST">
+                    <input type="hidden" name="text" value="{{ extracted_text }}">
+                    <button type="submit">Export as TXT</button>
+                </form>
+                <form action="/export/csv" method="POST">
+                    <input type="hidden" name="text" value="{{ extracted_text }}">
+                    <button type="submit">Export as CSV</button>
+                </form>
+            </div>
+            
+        {% endif %}
+    </div>
+</body>
+</html>
